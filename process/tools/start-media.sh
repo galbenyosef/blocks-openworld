@@ -6,18 +6,18 @@
 set -u
 HIER="$(cd "$(dirname "$0")" && pwd)"
 ORDNER="${1:?phase2-medien-Ordner fehlt}"
-SPEC="$HOME/Desktop/BENCH/PROMPTS/phase2-media.txt"
+SPEC="$BENCH_DIR/PROMPTS/phase2-media.txt"
 MAX="${2:-2}"
 cd "$ORDNER" || exit 1
 export CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000
 export API_TIMEOUT_MS="3000000"
-export PATH="$HOME/bin:$PATH"     # systema-belegen/-frei muessen im PATH sein
+export PATH="$TOOLS_BIN:$PATH"     # gpu-lock/-frei muessen im PATH sein
 
 for runde in $(seq 1 "$MAX"); do
   echo "=== MEDIEN-RUNDE $runde/$MAX ($(date +%H:%M:%S)) ==="
   JSON="medien-runde-$runde.json"
   ARGS=(--model fable --dangerously-skip-permissions
-        --add-dir "$HOME/pyriq" --add-dir "$HOME/Desktop/BENCH" --add-dir "$HOME/bin"
+        --add-dir "$WORKSPACE_DIR" --add-dir "$BENCH_DIR" --add-dir "$TOOLS_BIN"
         --output-format json --effort "${EFFORT:-xhigh}"
         --strict-mcp-config --mcp-config '{"mcpServers":{}}')
   if [ "$runde" -eq 1 ]; then
@@ -42,5 +42,5 @@ PY
   echo "--- noch nicht vollstaendig, naechste Runde"
 done
 # Sicherheitsnetz: falls der Lauf die Sperre haelt und abgebrochen ist
-~/bin/systema-wer 2>/dev/null | grep -q "model-research" && ~/bin/systema-frei "model-research" 2>/dev/null
+gpu-who 2>/dev/null | grep -q "model-research" && gpu-unlock "model-research" 2>/dev/null
 echo "=== Ende $(date +%H:%M:%S) ==="

@@ -2,7 +2,7 @@
 
 A folder since round 4: `game.html` (three r180 inlined) plus `assets/` next to it (six compressed GLB families, KTX2 textures,
 base64 sidecars for `file://`). Runs from `file://` (double-click) and over http. Built 2026-09-01/02 on the Mac; the Blender
-assets came from System A in a separate phase (`phase2-assets/`). Sections 1–8 are the phase-1…3 handover, **section 9 is round 4:
+assets came from the GPU box in a separate phase (`phase2-assets/`). Sections 1–8 are the phase-1…3 handover, **section 9 is round 4:
 how the assets are packed and loaded, what was retuned for them, what it costs and what still looks weak.**
 
 **Round 2 (2026-09-02) in one paragraph:** the driving camera was rebuilt after a real bug (section 4, "Driving
@@ -42,8 +42,8 @@ against 5.6 ms in round 2) because the eight three.js point lights of round 2 we
 
 - Open `game.html` in Chrome. Click → pointer lock → play. `H` toggles the control strip, `Esc` releases the mouse (overlay returns with "Click to resume").
 - **Round 4:** `node pack-assets.mjs` rebuilds `assets/` from `phase2-assets/out/*.glb` (needs the gltf-transform 4.5 npx cache and `ktx` 4.4 — section 9.1); then `node build.mjs --minify`. Ship `game.html` + `assets/` together. `node test/quick.mjs [--http]` is the 25-s smoke test, `node test/viewer.mjs <glb> [--node=…] [--dump]` renders any GLB headless with a node/attribute dump, `node test/vehicles-shots.mjs` drives every car type and takes asset close-ups, `node test/probe-perf.mjs` toggles scene parts for frame-time attribution.
-- Source lives in `src/` (ES modules). `node build.mjs [--minify]` bundles `src/main.js` with esbuild (`/Users/niklasplenz/stucklenz-website/node_modules/.bin/esbuild`) into `lib/main.bundle.js` and splices it into `src/template.html` → `game.html`. `node_modules/three` is a symlink to the r180 package of the earlier run (`../2026-09-01_20-51-spiel-fable/node_modules/three`).
-- Headless tests (Playwright from `~/pyriq/content-engine/ki-kanal/capture/node_modules/playwright`, real Chrome via `channel: 'chrome'`, Metal via `--use-angle=metal`; without it headless Chrome renders with SwiftShader at ~3 fps):
+- Source lives in `src/` (ES modules). `node build.mjs [--minify]` bundles `src/main.js` with esbuild (`<local path>/node_modules/.bin/esbuild`) into `lib/main.bundle.js` and splices it into `src/template.html` → `game.html`. `node_modules/three` is a symlink to the r180 package of the earlier run (`../2026-09-01_20-51-spiel-fable/node_modules/three`).
+- Headless tests (Playwright from a local Playwright install, real Chrome via `channel: 'chrome'`, Metal via `--use-angle=metal`; without it headless Chrome renders with SwiftShader at ~3 fps):
   - **`node test/camera.mjs`** — the driving-camera invariant ("the player's own car is always clearly in frame"). Twelve scripted scenarios: boulevard weave through the median trees, head-on into a facade, reversing into it, hugging a facade, a 3.5 m alley, being rammed from behind and from the side, handbrake spins, mouse orbit with pitch extremes, reverse-view toggling, the gas-station canopy, the stunt ramp, driving in traffic. Every rendered frame projects the car's 8 box corners and 5 occlusion probes; a frame is bad if the car centre leaves ±0.85 NDC, fewer than 4 corners are inside, 3+ probes are occluded by statics, or the camera sits inside the car / a building / the ground / a tree crown. **Fails (exit 1) when any scenario has more than 6 consecutive bad frames (~100 ms).** `--only=<scenario> --dump` prints the offending frames. Keep this test.
   - **`node test/police.mjs`** — wanted-system play-through: fire in public on foot → 1★ → time until a cruiser is within 60 m, line of sight, an officer gets out and fires; kill the officer → 3★+, cover behaviour; a 3★ chase in the muscle car (cruisers within 40 m, rams on the player car, roadblocks); a 5★ chase (unit count, fps, draws); hide in the industrial column → stars drop → "LOST THEM". Exit 1 on any failed check. Traffic and spawns are random, so a single failure is rerun before it counts.
   - `node test/play.mjs [--gpu]` — phase-1 play-through (walk/sprint/jump, enter/drive/exit, weapon wheel, three weapons, get shot at), screenshots + brightness.
@@ -413,11 +413,11 @@ The rendering-side files that changed: `assets.js` (factories), `loader.js` (new
   transcoder (`assets/basis/basis_transcoder.{js,wasm}`, from three r180), `manifest.js` (sizes for the progress bar) and, for
   every one of those files, a `.b64.js` sidecar (section 9.2). `assets/PACK-REPORT.json` is the size report of the last pack.
 - **Rebuild assets:** `node pack-assets.mjs` (options `--skip-ktx`, `--only=family`, env `PACK_OUT=dir` to pack beside a live
-  `assets/`). It imports the gltf-transform 4.5 JS API from the npx cache (`~/.npm/_npx/f28f967467b6a518/node_modules`) and
+  `assets/`). It imports the gltf-transform 4.5 JS API from the npx cache (the npx cache) and
   shells out to the CLI for the KTX steps, which need KTX-Software ≥ 4.4 (`ktx`) on the PATH. That binary is not on this Mac by
   default: the 4.4.2 `.pkg` from github.com/KhronosGroup/KTX-Software was expanded without installing (`pkgutil --expand-full`),
   `install_name_tool` pointed `ktx`/`toktx` at `@executable_path/libktx.4.dylib`, ad-hoc `codesign`, result in `/tmp/ktxbin`
-  (volatile — redo after a reboot; the parallel instance left the same payload in `~/bin/ktx-4.4.2`, which needs
+  (volatile — redo after a reboot; the parallel instance left the same payload in `<local bin>/ktx-4.4.2`, which needs
   `DYLD_LIBRARY_PATH` instead). The CLI's `--slots` takes a comma list, not `{a,b}` braces.
 - **Rebuild the page:** `node build.mjs --minify` (unchanged; the Basis worker survives minification because its body only
   references globals). Then `node test/quick.mjs` (file://) and `node test/quick.mjs --http`.
@@ -695,7 +695,7 @@ The phase-3 bakes (`phase3-lightmaps/out/`, recipe in `phase3-lightmaps/NOTES-li
 city floor now take their sky light and every **static** artificial light — direct **with shadows** plus all bounce — from the KTX2 atlases;
 the key light (dynamic shadows), the dynamic grid lights (headlights, tail lights, beacons, flashes, muzzle), the emissive layer, glow
 sprites, headlight pools, blob shadows, fog and the post chain are untouched. Cars, people, props and weapons keep the round-3 real-time
-path (hemisphere + env + grid). Gameplay code was not touched. System A / the GPU were not used — everything below ran on the Mac.
+path (hemisphere + env + grid). Gameplay code was not touched. the GPU box / the GPU were not used — everything below ran on the Mac.
 
 ### 11.1 What changed, file by file
 - **`pack-assets.mjs`** — the two building families are read from `phase3-lightmaps/out/assets-uv2/` (the phase-2 GLBs with the repacked
@@ -704,7 +704,7 @@ path (hemisphere + env + grid). Gameplay code was not touched. System A / the GP
   explicit drop was removed). The packer verifies per primitive that TEXCOORD_1 survived and throws otherwise (report field `texcoord1`).
   The eight KTX2 maps are copied next to the GLBs, get `.b64.js` sidecars and manifest entries, and `lm-layout.json` is slimmed
   (index / kind / x / z / rot / rect per building, districts, `lm_scale`, `districtOfTemplate`) into `assets/lm-layout.js` — a plain
-  script like `manifest.js`, so it loads from `file://` too. `~/bin/ktx-4.4.2` is on the packer's PATH as a fallback for `/tmp/ktxbin`.
+  script like `manifest.js`, so it loads from `file://` too. `<local bin>/ktx-4.4.2` is on the packer's PATH as a fallback for `/tmp/ktxbin`.
   Cost: buildings_city 1 196 → 1 245 KB, buildings_industrial 463 → 468 KB (the quantised 14-bit UV1); the maps 25.8 MB on disk,
   their sidecars 34 MB. Other families are byte-identical to round 5 (`--only=buildings_city,buildings_industrial` was used).
 - **`src/loader.js`** — loads `assets/lm-layout.js`; if it exists and all eight maps are in the manifest, the maps are fetched like the
@@ -783,7 +783,7 @@ the KTX2 transcode of the 4096² maps is what costs, 100–400 ms each in the wo
 - **`preview/viewer.mjs` keeps the hemisphere** (11.1) — its verify shots are slightly over-lit; not fixed (outside the game).
 - **Load size:** `assets/` is 31 MB (+ 43 MB of sidecars); `file://` start went from 0.3 s to ~1 s. ETC1S for the `_lm` files would
   quarter that at visible cost (§2 of the lightmap notes). Not changed.
-- **A world change needs a re-bake** (`NOTES-lightmaps.md` §6: `dump_world.mjs` → System A → `encode_ktx.sh` → `node pack-assets.mjs`).
+- **A world change needs a re-bake** (`NOTES-lightmaps.md` §6: `dump_world.mjs` → the GPU box → `encode_ktx.sh` → `node pack-assets.mjs`).
   `dump_world.mjs` still runs: with the stub registry `ASSETS.lightmaps` is null and `world.js` takes the old per-kind path.
 - Round 5's `shots/ov_*.png` are kept as the "before"; the new set lives in `shots/lm/`.
 
@@ -791,11 +791,11 @@ the KTX2 transcode of the 4096² maps is what costs, 100–400 ms each in the wo
 
 Two faults named by the owner, fixed exactly and nothing else: **the car sound and the police siren are too shrill** (`src/audio.js`)
 and **the character's movements are too stiff** (`src/player.js`). Plus the rebuilt `phase2-assets/out/character_*.glb` repacked into
-`assets/characters.glb`. Lighting, assets, gameplay balance, NPC animation, the packer and the loader are untouched; System A and the
+`assets/characters.glb`. Lighting, assets, gameplay balance, NPC animation, the packer and the loader are untouched; the GPU box and the
 GPU were not used — everything ran on the Mac (headless Chrome via Metal for the tests, `OfflineAudioContext` for the audio).
 Before/after material: `shots/audio/shrill.json` + `levels_{before,after}.json`, `shots/anim/compare_*.png` + `*_telemetry.json`,
 `shots/characters-runde7/`. The "before" is the round-6 snapshot (`stand-20260902-1726/`, byte-identical sources) with the round-4
-character pack (kept in `../../gh-blocks-openworld/game/assets/`).
+character pack (kept in `game/assets/`).
 
 ### 12.1 Audio — what was shrill, what changed, what the numbers say
 **Cause.** The engine chain was `oscillators → lowpass → waveshaper → out`: the clipper (tanh, drive up to 2.6) regenerated every

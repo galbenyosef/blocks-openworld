@@ -7,7 +7,7 @@
 # Fable liest den vorhandenen src/-Baum und arbeitet daran weiter.
 # Vorher wird gesichert — eine funktionierende Fassung geht nie verloren.
 #
-# ⛔ System A wird NICHT angefasst (die Maschine ist belegt).
+# ⛔ the GPU box wird NICHT angefasst (die Maschine ist belegt).
 # ============================================================
 set -u
 HIER="$(cd "$(dirname "$0")" && pwd)"
@@ -43,7 +43,7 @@ for runde in $(seq 1 "$MAX"); do
   echo "=== WEITERBAU-RUNDE $runde/$MAX ($(date +%H:%M:%S)) ==="
   JSON="$(RUNDE_DATEI "$runde")"
   ARGS=(--model fable --dangerously-skip-permissions
-        --add-dir "$HOME/pyriq" --add-dir "$HOME/Desktop/BENCH"
+        --add-dir "$WORKSPACE_DIR" --add-dir "$BENCH_DIR"
         --output-format json --effort "$EFFORT"
         --strict-mcp-config --mcp-config '{"mcpServers":{}}')
 

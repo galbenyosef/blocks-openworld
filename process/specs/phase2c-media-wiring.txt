@@ -7,7 +7,7 @@ four radio stations as OGG, two screen loops as WebM and MP4, plus
 read it first, it was written for this task.
 
 **⛔ DO NOT TOUCH `phase3-lightmaps/`** — another process works there.
-**⛔ DO NOT USE THE GPU.** System A belongs to another job right now.
+**⛔ DO NOT USE THE GPU.** the GPU box belongs to another job right now.
 
 ## What to do
 

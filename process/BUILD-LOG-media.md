@@ -1,9 +1,9 @@
 # NOTES-medien — Radiosender und Screen-Clips für das Open-World-Spiel (Phase 2, Medien)
 
-Erzeugt am 02.09.2026 auf System A (RTX 5090, ComfyUI 0.33.1): Musik mit **ACE-Step 1.5 Turbo**, Startbilder mit
+Erzeugt am 02.09.2026 auf der GPU-Box (RTX 5090, ComfyUI 0.33.1): Musik mit **ACE-Step 1.5 Turbo**, Startbilder mit
 **Z-Image-Turbo**, Clips mit **LTX-2.5 (I2V, zweistufig)**. Geschnitten, gemessen und encodiert auf dem Mac
 (ffmpeg 8, Python-venv in `phase2-medien/.venv`). **Das Spiel wurde nicht angefasst** — alles liegt in `phase2-medien/out/`.
-Sperre auf System A: `systema-belegen "model-research"` 12:19–12:40 Uhr, danach `systema-frei`, ComfyUI wieder gestoppt
+Sperre auf der GPU-Box: `gpu-lock "model-research"` 12:19–12:40 Uhr, danach `gpu-unlock`, ComfyUI wieder gestoppt
 (war beim Start inaktiv), Keep-awake entfernt.
 
 ## 1. Dateien in `out/`
@@ -241,13 +241,13 @@ ebenfalls System-Chrome) — für reines Chromium bleibt WebM die sichere Wahl.
 ## 7. Wiederholen
 
 Reihenfolge (alle Skripte in `phase2-medien/`, Python aus `.venv` mit numpy/pillow/matplotlib; ffmpeg/ffprobe, whisper-cli):
-1. `systema-belegen "model-research" "…" 45` · auf System A `touch ~/.systema-keep-awake; systemctl --user start comfyui.service` · Tunnel `ssh -f -N -L 8188:127.0.0.1:8188 systema`.
+1. `gpu-lock "model-research" "…" 45` · auf der GPU-Box `touch .keep-awake; systemctl --user start comfyui.service` · Tunnel `ssh -f -N -L 8188:127.0.0.1:8188 gpu-box`.
 2. `python3 gen_radio.py` (alle Sender, 4 Seeds) — Tags/BPM/Tonart/Lyrics stehen in `STATIONS`, Lyrics in `prompts/lyrics_*.txt`.
 3. `python3 analyze_audio.py raw/radio_*.flac --png-dir check --json check/audio_raw.json` → Spektrogramme **ansehen**.
 4. `python3 make_loop.py raw/<flac> check/loops/<name>.ogg --bpm <bpm> [--skip-bars n]` → `verify_loop.py` mit `--end`/`--gain-db` aus der JSON-Ausgabe.
-5. Gesang: `whisper-cli -m ~/.cache/hyperframes/whisper/models/ggml-small.en.bin -f <16-kHz-mono.wav>`.
+5. Gesang: `whisper-cli -m <local models>/ggml-small.en.bin -f <16-kHz-mono.wav>`.
 6. `python3 gen_screens.py stills --seed 7` → Bilder ansehen → `python3 gen_screens.py clips --still raw/<png> --name <name> --seed <n> --seconds 6`.
-7. Nach dem letzten GPU-Schritt: `systemctl --user stop comfyui.service; rm ~/.systema-keep-awake` auf System A, `systema-frei "model-research"`.
+7. Nach dem letzten GPU-Schritt: `systemctl --user stop comfyui.service; rm .keep-awake` auf der GPU-Box, `gpu-unlock "model-research"`.
 8. `python3 check_video.py raw/clip_*.mp4 --png-dir check` → Kontaktbögen ansehen → `python3 make_video_loop.py raw/<mp4> out/<name> --mode pingpong`.
 9. `python3 build_out.py` (Auswahl in `FINAL`/`EXTRA`) → `out/` inkl. `radio_stations.js`, `radio_stations.b64.js`, `radio_manifest.json`.
 10. `node test/verify_browser.mjs` → Decode, Loop-Wrap, Video-Loop und Data-URI in System-Chrome nachweisen (`check/browser_verify.json`).

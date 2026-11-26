@@ -1,19 +1,19 @@
 #!/bin/bash
-# Asset-Lauf auf System A: Blender-Modelle + PBR-Texturen.
+# Asset-Lauf auf der GPU-Box: Blender-Modelle + PBR-Texturen.
 # Laeuft in phase2-assets/ und fasst den Spielcode NICHT an —
 # dort arbeitet parallel der Beleuchtungs-Lauf.
 set -u
 HIER="$(cd "$(dirname "$0")" && pwd)"
 ORDNER="${1:?phase2-assets-Ordner fehlt}"
-SPEC="$HOME/Desktop/BENCH/PROMPTS/phase2-assets-blender.txt"
+SPEC="$BENCH_DIR/PROMPTS/phase2-assets-blender.txt"
 MAX="${2:-3}"
 EFFORT="${EFFORT:-xhigh}"
 
 [ -d "$ORDNER" ] || { echo "ABBRUCH: $ORDNER fehlt"; exit 1; }
-echo "→ System A pruefen"
-ssh -o ConnectTimeout=8 systema 'true' || { echo "ABBRUCH: System A nicht erreichbar"; exit 1; }
-ssh systema 'touch ~/.systema-keep-awake' 2>/dev/null
-ssh systema 'nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'
+echo "→ the GPU box pruefen"
+ssh -o ConnectTimeout=8 gpu-box 'true' || { echo "ABBRUCH: GPU-Box nicht erreichbar"; exit 1; }
+ssh gpu-box 'touch .keep-awake' 2>/dev/null
+ssh gpu-box 'nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'
 
 cd "$ORDNER" || exit 1
 export CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000
@@ -24,7 +24,7 @@ for runde in $(seq 1 "$MAX"); do
   echo "=== ASSET-RUNDE $runde/$MAX ($(date +%H:%M:%S)) ==="
   JSON="assets-runde-$runde.json"
   ARGS=(--model fable --dangerously-skip-permissions
-        --add-dir "$HOME/pyriq" --add-dir "$HOME/Desktop/BENCH"
+        --add-dir "$WORKSPACE_DIR" --add-dir "$BENCH_DIR"
         --output-format json --effort "$EFFORT"
         --strict-mcp-config --mcp-config '{"mcpServers":{}}')
   if [ "$runde" -eq 1 ]; then

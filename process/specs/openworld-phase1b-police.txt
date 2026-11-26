@@ -3,7 +3,7 @@ builds with `node build.mjs` into `game.html`, and NOTES.md describes every
 system. The player has now played it and given feedback. This round is about
 acting on that feedback — not about starting anything over.
 
-**DO NOT SSH ANYWHERE. DO NOT USE ANY GPU. DO NOT TRY TO REACH systema, brain,
+**DO NOT SSH ANYWHERE. DO NOT USE ANY GPU. DO NOT TRY TO REACH any other machine,
 spark, or ComfyUI.** That machine is in use by someone else. Better models,
 textures and baked lighting are a separate later phase; this round is systems
 and feel, built locally.

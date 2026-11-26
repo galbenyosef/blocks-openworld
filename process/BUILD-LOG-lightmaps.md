@@ -1,6 +1,6 @@
 # Phase 3 — baked lightmaps for BLOCKS (handover)
 
-Built 2026-09-02 on System A (RTX 5090, Blender 5.2.1 LTS, Cycles/OptiX) from the city the game builds itself. Nothing outside
+Built 2026-09-02 on the GPU box (RTX 5090, Blender 5.2.1 LTS, Cycles/OptiX) from the city the game builds itself. Nothing outside
 `phase3-lightmaps/` was written. Status table and the numbers are at the end; **section 3 is the wiring recipe.**
 
 ## 0. Files in `out/`
@@ -46,8 +46,8 @@ Built 2026-09-02 on System A (RTX 5090, Blender 5.2.1 LTS, Cycles/OptiX) from th
 
 ## 2. Sections, samples, times
 
-Every section: take the System A lock (`systema-belegen "model-research" … 20–25`), run `bake_district.py` for one district
-(buildings atlas + that district's ground cells), release (`systema-frei`). The bakes themselves are short on the 5090 — most of a
+Every section: take the GPU box lock (`gpu-lock "model-research" … 20–25`), run `bake_district.py` for one district
+(buildings atlas + that district's ground cells), release (`gpu-unlock`). The bakes themselves are short on the 5090 — most of a
 section is denoising, encoding and the verification renders; the lock was never held longer than a few minutes at a time.
 
 | section | receivers | atlas | direct | indirect | AO | ground cells (direct / indirect / AO) |
@@ -218,18 +218,18 @@ the *lightmap path*, not to replace the game's screenshot.
   facade textures (the phase-2 wish list) would make both come from one place.
 - **Spot tail:** Cycles' spot blend is 7–50 % brighter than the game's smoothstep beyond 12 m from a lamp (in the dim tail,
   < 5 % of peak); a Light Path–driven cone factor would match it exactly.
-- **Bake UASTC on System A** and ship `.b64.js` sidecars from the same script — today the KTX2 step runs on the Mac
-  (`encode_ktx.sh`) because System A has no `ktx`.
+- **Bake UASTC on the GPU box** and ship `.b64.js` sidecars from the same script — today the KTX2 step runs on the Mac
+  (`encode_ktx.sh`) because the GPU box has no `ktx`.
 
 ## 6. Repeat after a world change
 ```
 node dump_world.mjs                                   # Mac: world.js → work/world-dump.json (any change in world.js / assets.js / lighting.js)
-rsync -az work/world-dump.json build_city.py bake_district.py systema:~/phase3-lightmaps/
-ssh systema 'cd ~/phase3-lightmaps && blender -b -P build_city.py'          # CPU, ~15 s: city.blend, bake-plan, lm-layout, assets-uv2
-for d in downtown midtown industrial:  systema-belegen "model-research" "lightmaps $d" 20
-   ssh systema 'cd ~/phase3-lightmaps && blender -b work/city.blend -P bake_district.py -- '$d' --render --preview'
-   systema-frei "model-research"
-rsync -az systema:~/phase3-lightmaps/out/ out/ ; rsync -az --include='render_*' --include='preview_*' --exclude='*' systema:~/phase3-lightmaps/work/ work/
+rsync -az work/world-dump.json build_city.py bake_district.py gpu-box:<remote work dir>/phase3-lightmaps/
+ssh gpu-box 'cd <remote work dir>/phase3-lightmaps && blender -b -P build_city.py'          # CPU, ~15 s: city.blend, bake-plan, lm-layout, assets-uv2
+for d in downtown midtown industrial:  gpu-lock "model-research" "lightmaps $d" 20
+   ssh gpu-box 'cd <remote work dir>/phase3-lightmaps && blender -b work/city.blend -P bake_district.py -- '$d' --render --preview'
+   gpu-unlock "model-research"
+rsync -az gpu-box:<remote work dir>/phase3-lightmaps/out/ out/ ; rsync -az --include='render_*' --include='preview_*' --exclude='*' gpu-box:<remote work dir>/phase3-lightmaps/work/ work/
 ./encode_ktx.sh                                       # Mac: out/png/*.png → out/*.ktx2
 node preview/shoot.mjs && python3 preview/compare.py  # viewer shots + compare strips
 ```
@@ -240,7 +240,7 @@ node preview/shoot.mjs && python3 preview/compare.py  # viewer shots + compare s
 
 | # | item | state |
 |---|---|---|
-| 1 | city rebuilt from the game's own layout (141 buildings, 716 static props, 36 ground cells, 596 static lights, 9 408 emissive quads) | done — `work/city.blend` on System A, `build_city.py` |
+| 1 | city rebuilt from the game's own layout (141 buildings, 716 static props, 36 ground cells, 596 static lights, 9 408 emissive quads) | done — `work/city.blend` on the GPU box, `build_city.py` |
 | 2 | dusk rig matched (sky + hemisphere as world radiance, lights in radiometric units, key light real-time only) | done — calibrated, `calib_units.py` |
 | 3 | downtown (downtown + plaza) buildings + ground cells | done — 4096 × 1280 @ 5 texels/m |
 | 4 | midtown (midtown + residential + parking + gas) | done — 4096 × 3584 @ 4.05 texels/m |
@@ -250,5 +250,5 @@ node preview/shoot.mjs && python3 preview/compare.py  # viewer shots + compare s
 | 8 | verification renders + three.js reference viewer + compare strips (9 viewpoints) | done — `out/verify/` |
 | 9 | wiring into the game | **done in round 6** (2026-09-02, `../NOTES.md` §11): packer keeps TEXCOORD_1, loader parses the KTX2, buildings per (kind, district) with `lmRect`, ground in world XZ, hemisphere / env-diffuse / static grid off on lightmapped materials, AO on env specular |
 
-System A was taken in five windows (13:05, 13:17–13:23 ×2, 13:28–13:32, 14:04–14:07 plus the queued industrial section that
+The GPU box was taken in five windows (13:05, 13:17–13:23 ×2, 13:28–13:32, 14:04–14:07 plus the queued industrial section that
 waited behind another session's render and ran 14:00–14:03); never longer than 7 minutes at a time, always released in between.

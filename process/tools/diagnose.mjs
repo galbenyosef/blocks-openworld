@@ -1,4 +1,4 @@
-import { chromium } from '/Users/niklasplenz/pyriq/content-engine/ki-kanal/capture/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 const b = await chromium.launch({ channel:'chrome', args:['--mute-audio','--use-gl=angle','--use-angle=metal'] });
 const p = await b.newPage({ viewport:{width:900,height:600} });
 await p.goto('file://' + process.cwd() + '/game.html');

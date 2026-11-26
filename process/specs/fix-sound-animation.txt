@@ -1,7 +1,7 @@
 Two things in this game are wrong and the owner named them precisely. Fix
 exactly these two. Change nothing else.
 
-**⛔ DO NOT USE THE GPU.** Another job owns System A.
+**⛔ DO NOT USE THE GPU.** Another job owns the GPU box.
 **⛔ DO NOT TOUCH `phase2-assets/`, `phase3-lightmaps/`.**
 
 ## 1. The vehicle and siren sounds are too shrill

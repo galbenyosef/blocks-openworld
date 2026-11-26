@@ -9,8 +9,8 @@ phase is about the GAME, not the art. You are building what a studio calls a
 graybox: every system complete and tuned, with simple geometry standing in for
 final assets.
 
-**DO NOT SSH ANYWHERE. DO NOT USE ANY GPU. DO NOT TRY TO REACH systema, brain,
-spark, or ComfyUI.** That machine is in use by someone else and touching it is
+**DO NOT SSH ANYWHERE. DO NOT USE ANY GPU. DO NOT TRY TO REACH any other machine,
+the cluster, or ComfyUI.** That machine is in use by someone else and touching it is
 the one thing that ruins this run. Everything here is built locally with code.
 
 In phase two, a later session will replace your placeholder meshes with modelled

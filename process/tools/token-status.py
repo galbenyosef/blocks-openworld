@@ -9,7 +9,7 @@ import json, sys, os, glob, time
 
 lauf = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
 slug = os.path.abspath(lauf).replace('/', '-').replace('_', '-')
-kandidaten = glob.glob(os.path.expanduser(f'~/.claude/projects/{slug}/*.jsonl'))
+kandidaten = glob.glob(os.path.expanduser(f'<agent session dir>/{slug}/*.jsonl'))
 if not kandidaten:
     print(f'Kein Transcript fuer {lauf}'); sys.exit(1)
 pfad = max(kandidaten, key=os.path.getmtime)

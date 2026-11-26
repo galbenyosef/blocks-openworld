@@ -1,7 +1,7 @@
-# render_mech.py — the inspection renders of mech.blend on brain: Cycles + OptiX on both RTX 5060 Ti, 128 samples, OptiX
+# render_mech.py — the inspection renders of mech.blend on the remote box: Cycles + OptiX on both RTX 5060 Ti, 128 samples, OptiX
 # denoise. Six views in the game's landed pose, a thumbnail candidate in a hero pose with a rim light from behind, and a
 # pure black-on-white silhouette (Workbench, flat). Output: renders/<name>.png
-#   ~/bin/blender -b -P render_mech.py -- [only=name,name] [samples=128]
+#   blender -b -P render_mech.py -- [only=name,name] [samples=128]
 import bpy, math, os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from mechlib import B, G, log, set_pose, aim_hydraulics, hex_lin

@@ -3,7 +3,7 @@
 // und ob die bestellten Kernmechaniken ueberhaupt im Build stecken.
 // Aufruf: node check_openworld.mjs <pfad-zu-game.html>
 // Exit 0 = GRUEN, Exit 1 = ROT.
-import { chromium } from '/Users/niklasplenz/pyriq/content-engine/ki-kanal/capture/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 

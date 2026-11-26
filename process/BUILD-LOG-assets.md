@@ -1,7 +1,7 @@
 # Phase 2 — real assets for BLOCKS (work log + handover)
 
 Started 2026-09-02 10:05 CEST. Everything here is produced by scripts in this directory, run
-headless on System A (`ssh systema`, RTX 5090, Blender 5.2.1 at `/usr/local/bin/blender`).
+headless on a 32 GB GPU box (`ssh gpu-box`, RTX 5090, Blender 5.2.1 at `/usr/local/bin/blender`).
 Nothing outside `phase2-assets/` was written.
 
 ## Deliverables at a glance
@@ -246,7 +246,7 @@ leaf normal map now), a dented/rusty variant of barrel and dumpster, decals on n
   count, bounding box, materials/images, parses the GLB JSON for joint rotations, compares with `contract.json`
   (positions ±1 cm, sizes, lowest point, budgets) and renders a 4-view sheet on a 1 m checker ground. All sheets are in
   `out/renders/*_sheet.png`, the numeric reports in `out/renders/*.json`. Every asset passes its contract check.
-- `run.sh <script> [args]` syncs the scripts to System A, runs Blender headless there and syncs `out/` back.
+- `run.sh <script> [args]` syncs the scripts to the GPU box, runs Blender headless there and syncs `out/` back.
 - Scripts: `common.py` (helpers, export), `build_vehicles.py`, `build_weapons.py`, `build_character.py`,
   `build_buildings.py`, `build_props.py`, `comfy_textures.py` (ComfyUI Z-Image-Turbo base textures), `verify.py`,
   `contract.json`. `.blend` files of every asset are in `out/` for manual inspection.

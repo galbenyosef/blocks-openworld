@@ -1,4 +1,4 @@
-# mechlib.py — shared helpers for build_mech.py / render_mech.py (Blender 4.5, headless on brain).
+# mechlib.py — shared helpers for build_mech.py / render_mech.py (Blender 4.5, headless on the remote box).
 #
 # Coordinate rule (same as ../phase2-assets/common.py): the game / glTF frame is X right(−) / left(+), Y up,
 # Z forward. Blender is Z up with the model facing −Y. The glTF exporter (+Y up) maps Blender (x, y, z) →

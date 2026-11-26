@@ -8,9 +8,9 @@ Read them, write only into `phase3-lightmaps/`. Someone else wires your output
 in afterwards.
 
 **⛔ SYSTEM A IS SHARED — bake in sections, never in one block.**
-    systema-belegen "model-research" "<section>" <minutes>
+    gpu-lock "model-research" "<section>" <minutes>
     ... bake ...
-    systema-frei "model-research"
+    gpu-unlock "model-research"
 Another session needs the card for ~5-minute renders between your sections.
 **Take it for 20–30 minutes at a time, release between every section**, and
 give honest durations. Never hold it for an hour straight.

@@ -15,9 +15,9 @@ Read whatever you need from it, write nothing. Everything you produce goes in
 
 ## The machine is yours
 
-`ssh systema` — an RTX 5090, 32 GB, currently idle and fully free. Blender 5.2.1
+`ssh gpu-box` — an RTX 5090, 32 GB, currently idle and fully free. Blender 5.2.1
 at `/usr/local/bin/blender`. ComfyUI can be started for texture work; docs and
-working examples in `~/pyriq/jarvis-mlops/comfy-raw-api/`. Free VRAM between
+working examples in `<local ComfyUI scripts>/`. Free VRAM between
 jobs or the second model load fails.
 
 Use it hard. This is the whole point of this phase: everything so far was placed

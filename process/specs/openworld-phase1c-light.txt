@@ -3,7 +3,7 @@ Continue the open-world game in this directory. Source in `src/`, builds with
 how the game looks**. Do not change the gameplay, the systems, or the feature
 set. Nothing new gets added — the existing world gets a new look.
 
-**DO NOT SSH ANYWHERE. DO NOT USE ANY GPU.** systema, brain, spark and ComfyUI
+**DO NOT SSH ANYWHERE. DO NOT USE ANY GPU.** the GPU box, the remote box, the cluster and ComfyUI
 are off limits — that machine belongs to someone else right now. Everything in
 this round is runtime rendering, written by hand.
 
