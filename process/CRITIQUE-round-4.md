@@ -10,7 +10,7 @@ Schulter, die Spitze liegt **klar hinter der Rueckenlinie** — mind. 1,2 m
 hinter der Schulterachse. Vorderkante schraeg nach hinten wie bei einem
 gepfeilten Tragfluegel, weniger seitliche Spreizung, dafuer etwas hoeher
 angesetzt. Spannweite und Flaechengroesse bleiben wie sie sind.
-Pruefung: In `03_seite.png` muss die Spitze weit hinter dem Ruecken stehen, in
+Pruefung: In `03_side.png` muss die Spitze weit hinter dem Ruecken stehen, in
 `09_top.png` muessen die Fluegel eindeutig nach hinten zeigen.
 
 ## 2. Minigun-Laeufe am rechten Unterarm

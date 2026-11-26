@@ -1,9 +1,9 @@
-# bau_mech.py — builds the mech completely (geometry, pivots, names, materials), exports mech.glb (Draco) with the
+# build_mech.py — builds the mech completely (geometry, pivots, names, materials), exports mech.glb (Draco) with the
 # rig contract of ../src/mech.js, then poses it like the game does and saves mech.blend for render_mech.py.
-#   ~/bin/blender -b -P bau_mech.py            (on brain; the folder is synced there by run-brain.sh)
+#   ~/bin/blender -b -P build_mech.py            (on brain; the folder is synced there by run-brain.sh)
 # Repeatable: the same script gives the same mesh. All numbers are game metres, game axes (Y up, +Z front, −X right).
 #
-# Round 4 (KRITIK-runde-3.md, judged next to the client's reference — form language only, no copy of the design).
+# Round 4 (CRITIQUE-round-3.md, judged next to the client's reference — form language only, no copy of the design).
 # Kept as accepted: wings, brightness, orange dosage, legs, claw feet, waist, symmetry. Changed, in the critique's order:
 #   1 SHOULDER PLATES: three overlapping plates per side over a dark under-plate, ≥ 1.0 m wide, 0.9 m hanging over the arm
 #   2 ARMS: upper arm = core + two armour shells with a gap; forearm = broad layered gauntlet, no flat bars

@@ -1,6 +1,6 @@
-# bau_mech_game.py — Spiel-Ableitung aus mech-hero.blend: Decimate auf ≤80k Dreiecke,
+# build_mech_game.py — Spiel-Ableitung aus mech-hero.blend: Decimate auf ≤80k Dreiecke,
 # Flat-Materialien (glTF kann die prozeduralen Knoten nicht tragen), Draco-Export.
-#   ~/bin/blender -b -P bau_mech_game.py            (auf brain, nach MECH_HERO=1 bau_mech.py)
+#   ~/bin/blender -b -P build_mech_game.py            (auf brain, nach MECH_HERO=1 build_mech.py)
 # Rig-Vertrag bleibt: Pivots sind Empties, Meshes bleiben pro (Pivot, Material) getrennt.
 import bpy, os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

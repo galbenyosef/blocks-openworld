@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // pack-mech.mjs — ships the modelled mech into the game's assets/: mech.glb (Draco, straight from Blender) + the Draco
 // decoder (three's wasm build) next to the Basis transcoder, base64 sidecars for file:// (gate + tests), manifest sizes.
-// Usage: node pack-mech.mjs        (run after ./run-brain.sh bau_mech.py; reads brain-out/mech.glb)
+// Usage: node pack-mech.mjs        (run after ./run-brain.sh build_mech.py; reads brain-out/mech.glb)
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

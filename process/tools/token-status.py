@@ -3,7 +3,7 @@
 
 Liest das Transcript (.jsonl), das Claude Code waehrend des Laufs mitschreibt —
 runde-N.json kommt erst am Ende, das hier geht sofort.
-  python3 token-stand.py <laufordner>
+  python3 token-status.py <laufordner>
 """
 import json, sys, os, glob, time
 

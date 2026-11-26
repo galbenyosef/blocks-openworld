@@ -1,7 +1,7 @@
 #!/bin/bash
 # ============================================================
 # Weiterbauen an einem bestehenden Lauf.
-#   bash weiterbauen.sh <laufordner> <spec-datei> [runden]
+#   bash continue-build.sh <laufordner> <spec-datei> [runden]
 #
 # Anders als duell-cloud.sh: kein neuer Ordner, kein neuer Anfang.
 # Fable liest den vorhandenen src/-Baum und arbeitet daran weiter.
@@ -14,7 +14,7 @@ HIER="$(cd "$(dirname "$0")" && pwd)"
 ORDNER="${1:?Laufordner fehlt}"
 SPEC="${2:?Spec fehlt}"
 MAX="${3:-3}"
-GATE="${GATE_SKRIPT:-$HIER/pruefe_openworld.mjs}"
+GATE="${GATE_SKRIPT:-$HIER/check_openworld.mjs}"
 EFFORT="${EFFORT:-xhigh}"
 
 [ -d "$ORDNER/src" ] || { echo "ABBRUCH: kein src/ in $ORDNER"; exit 1; }
@@ -56,7 +56,7 @@ Fix these findings and re-verify against the brief you were given.
 Do not ask questions." "${ARGS[@]}" > "$JSON" 2>> lauf.log
   fi
 
-  python3 - "$JSON" "$runde" >> kosten.md 2>/dev/null <<'PY'
+  python3 - "$JSON" "$runde" >> cost.md 2>/dev/null <<'PY'
 import json, sys
 try: d = json.load(open(sys.argv[1]))
 except Exception as f:

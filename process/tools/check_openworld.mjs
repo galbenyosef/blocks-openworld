@@ -1,7 +1,7 @@
 // Gate fuer den Open-World-Lauf. Strenger als pruefe_spiel.mjs:
 // prueft zusaetzlich HELLIGKEIT (die Falle, in die GLM-5.3 am 01.09. lief)
 // und ob die bestellten Kernmechaniken ueberhaupt im Build stecken.
-// Aufruf: node pruefe_openworld.mjs <pfad-zu-game.html>
+// Aufruf: node check_openworld.mjs <pfad-zu-game.html>
 // Exit 0 = GRUEN, Exit 1 = ROT.
 import { chromium } from '/Users/niklasplenz/pyriq/content-engine/ki-kanal/capture/node_modules/playwright/index.mjs';
 import { readFileSync } from 'node:fs';

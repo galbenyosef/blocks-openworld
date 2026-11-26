@@ -47215,7 +47215,7 @@ void main() {
 
   // src/loader.js
   var ASSETS = { ready: false, vehicles: {}, characters: {}, weapons: {}, buildings: {}, props: {}, mech: null, mechLaeufer: null, mechPanzer: null, upgrades: {}, materials: /* @__PURE__ */ new Set(), stats: {}, onNewMaterial: null, lightmaps: null };
-  var GLBS = ["vehicles.glb", "characters.glb", "weapons.glb", "buildings_city.glb", "buildings_industrial.glb", "props.glb", "mech.glb", "mech_laeufer.glb", "mech_panzer.glb"];
+  var GLBS = ["vehicles.glb", "characters.glb", "weapons.glb", "buildings_city.glb", "buildings_industrial.glb", "props.glb", "mech.glb", "mech_walker.glb", "mech_tank.glb"];
   var LM_DISTRICTS = ["downtown", "midtown", "industrial"];
   var LM_FILES = [...LM_DISTRICTS, "ground"].flatMap((d) => [`${d}_lm.ktx2`, `${d}_ao.ktx2`]);
   var BASIS2 = ["basis/basis_transcoder.js", "basis/basis_transcoder.wasm"];
@@ -47352,9 +47352,9 @@ void main() {
     register(results);
     if (lmFiles.length) ASSETS.lightmaps = buildLightmaps(layout, lmTex);
     try {
-      const kbuf = await fetchBytes("krieg.glb", () => {
+      const kbuf = await fetchBytes("war.glb", () => {
       });
-      ASSETS.stats["krieg.glb"] = { bytes: kbuf.byteLength };
+      ASSETS.stats["war.glb"] = { bytes: kbuf.byteLength };
       const kres = await parse(kbuf);
       for (const s of kres.scenes) fixNames(s);
       for (const o of allScenesChildren(kres)) {
@@ -47368,7 +47368,7 @@ void main() {
         }
       }
     } catch (e) {
-      if (!/HTTP 404/.test(String(e && e.message))) console.warn("krieg.glb nicht geladen:", e && e.message);
+      if (!/HTTP 404/.test(String(e && e.message))) console.warn("war.glb nicht geladen:", e && e.message);
     }
     ASSETS.ready = true;
     ASSETS.stats.totalMs = Math.round(performance.now() - t0);
@@ -47435,7 +47435,7 @@ void main() {
         ASSETS.materials.add(o.material);
       }
     });
-    for (const [mfile, mkey] of [["mech.glb", "mech"], ["mech_laeufer.glb", "mechLaeufer"], ["mech_panzer.glb", "mechPanzer"]])
+    for (const [mfile, mkey] of [["mech.glb", "mech"], ["mech_walker.glb", "mechLaeufer"], ["mech_tank.glb", "mechPanzer"]])
       if (r[mfile]) {
         for (const o of allScenesChildren(r[mfile])) if (o.name === "Mech") {
           o.removeFromParent();
@@ -51532,7 +51532,7 @@ void main() {
       return { station: this.station, name: st ? st.name : null, title: this.title, state: this.state, playing: !!this.src, inside: this.inside, car: this.car ? this.car.isMech ? "mech" : this.car.type : null, wrecked: !!(this.car && this.car.wrecked), position: +this.position().toFixed(2), duration: this.src ? +this.src.buffer.duration.toFixed(3) : 0, stations: RADIO_STATIONS.map((x) => x.name), buffers: this.buffers.size, error: this.error };
     }
   };
-  var TANZ_LOOP = "tanz/tanz_loop.ogg";
+  var TANZ_LOOP = "dance/dance_loop.ogg";
   var TANZ_MUSIK_GAIN = 0.2;
   var TANZ_SERVO_GAIN = 1.35;
   var Q_MECH = { ref: 7, max: 150, muffle: 900, gain: 1, hoch: 3.4 };

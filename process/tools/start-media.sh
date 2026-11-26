@@ -6,7 +6,7 @@
 set -u
 HIER="$(cd "$(dirname "$0")" && pwd)"
 ORDNER="${1:?phase2-medien-Ordner fehlt}"
-SPEC="$HOME/Desktop/BENCH/PROMPTS/phase2-medien.txt"
+SPEC="$HOME/Desktop/BENCH/PROMPTS/phase2-media.txt"
 MAX="${2:-2}"
 cd "$ORDNER" || exit 1
 export CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000
@@ -26,7 +26,7 @@ for runde in $(seq 1 "$MAX"); do
     claude -p -c "Continue: finish what is missing against the same brief, verify it, and update NOTES-medien.md. Do not ask questions." \
       "${ARGS[@]}" > "$JSON" 2>> medien-lauf.log
   fi
-  python3 - "$JSON" "$runde" >> medien-kosten.md 2>/dev/null <<'PY'
+  python3 - "$JSON" "$runde" >> media-cost.md 2>/dev/null <<'PY'
 import json, sys
 try: d = json.load(open(sys.argv[1]))
 except Exception as f:

@@ -244,7 +244,7 @@ Dynamic props are rendered with their full quaternion; when lying on the side th
 
 ## 6. What was measured (round 2, minified build, MacBook GPU via Metal, headless Chrome 1280×720)
 
-- Gate (`pruefe_openworld.mjs`): GREEN — spawn view mean luminance 136.6, 15.5 % near-black (bottom half 17 %), limit 33 %; chase shots 7–11 % near-black, worst frame in the police run 22.9 % (camera close behind the car during a ram).
+- Gate (`check_openworld.mjs`): GREEN — spawn view mean luminance 136.6, 15.5 % near-black (bottom half 17 %), limit 33 %; chase shots 7–11 % near-black, worst frame in the police run 22.9 % (camera close behind the car during a ram).
 - Camera test: PASS, 12 scenarios, 4 589 frames, worst streak 1 bad frame (limit 6), 0 console errors.
 - Police test (green runs on the final build): 1★ after the first witnessed shot; first cruiser within 60 m after 3–23 s (the plaza is the hardest spot: no lane passes within 28 m and the monument blocks sight; a backup unit is dispatched after 20 s without contact); officer out 1.5–3 s after the car stops and firing within a few seconds; killing him → 4★ (3★ minimum + points), cover behaviour observed; 3★ chase up the boulevard at ~70 km/h: 2–3 cruisers within 40 m at once, 3–7 rams/impacts on the player car in 25 s, police had eyes on the player in 28–60 of 60 samples, roadblocks with officers when the run drives long enough in one direction; 5★: 8–10 cruisers on the street, 7–10 siren voices, 18–42 audio voices, **60 fps (0.5 s windows min 58) at 250–420 draw calls**; evasion: 2★ → 1★ after 20 s hidden, cleared after ~30 s.
 - Frame time uncapped (`feel.mjs`): 196 fps (5.6 ms) at the spawn view, 165 fps (5.8 ms) on the downtown overview — about 1.3 ms more than phase 1, the price of the four extra point lights in every lit fragment. **5★ chase uncapped (`test/perf5.mjs`, 10 cruisers, 4 officers, 10 sirens, 381 draws, 505 k tris): mean 9.8 ms, p50 9.8, p95 13.2, p99 14.9, worst frame 55 ms (one spike in 20 s, a spawn/wreck), 9 of 2 436 frames over 16.7 ms.** Vsync-locked 60 fps in every state; the police test's 0.5 s fps windows dip to 52–58 at most during roadblock spawns (entities are now spawned one per frame and geometry is cached, which removed most of the hitching). 282–420 draw calls, 486–505 k triangles.
@@ -253,7 +253,7 @@ Dynamic props are rendered with their full quaternion; when lying on the side th
 - Audio numbers of phase 1 unchanged (see `test/audio.mjs`); the siren sits at 640–1260 Hz with refDistance 20 m and is audible ~250 m away.
 
 ### Round 3 (blue-hour build, minified, same machine / headless Chrome 1280×720 via Metal)
-- Gate (`pruefe_openworld.mjs` on the final build): **GREEN — spawn view mean luminance 65.0, 23.1 % near-black (limit 33 %), bottom half 83.5 / 26.3 % (limit 50 %), 0 console errors.** Round 2 daylight was 136.6 / 15.5 %: the frame is half as bright by design and still well inside the gate.
+- Gate (`check_openworld.mjs` on the final build): **GREEN — spawn view mean luminance 65.0, 23.1 % near-black (limit 33 %), bottom half 83.5 / 26.3 % (limit 50 %), 0 console errors.** Round 2 daylight was 136.6 / 15.5 %: the frame is half as bright by design and still well inside the gate.
 - `test/look.mjs`, final build: spawn view mean luminance 64.8 with 23.2 % near-black (bottom half 83.2 / 26.5 %) (round 2: 136.6 in daylight — the frame is darker by design and still far under the near-black limit); the darkest of the sampled viewpoints is the drive shot behind the muscle car (mean 42.4, 44.3 % near-black, bottom half 57.7 % — the camera looks down at unlit asphalt right behind the car; the road ahead is lit by its own beam, the sides by the lamps), the brightest the gas station (84.8 / 12.2 %). The police test's hiding-place shot (`pol_E1_evading`, parked in an alley between two warehouses) is 66 % near-black — that is an alley at dusk, not a gate viewpoint, and the exit prompt and the car's silhouette still read.
 - Uncapped frame time (`feel.mjs`, two builds): **242–245 fps / 4.1 ms** at the spawn view (round 2: 196 fps / 5.6 ms), 220 fps / 4.5–4.6 ms on the downtown overview (round 2: 165 / 5.8). Camera step while sprinting 3.3 cm/frame ± 0.6, max vertical step 0.00 cm.
 - **5★ chase uncapped (`perf5.mjs`, 8–9 cruisers, 4 officers, 8–9 sirens, 237–356 draws, ~480–500 k tris), two runs: mean 4.4 / 4.5 ms, p50 4.3 / 4.4, p95 6.1 / 5.9, p99 8.1 / 7.1, worst frame 10.9 / 68.4 ms, 0 / 1 of ~5 100 frames over 16.7 ms** — the one 68 ms frame in the second run is a first-use shader compile or entity spawn, the same kind of single spike round 2 had (55 ms). Round 2: mean 9.8, p95 13.2, p99 14.9, 9 frames over 16.7. Vsync-locked 60 fps in every state of the play-through.
@@ -537,7 +537,7 @@ pessimistic; round 3's 4.1 ms was measured on a quiet machine. Vsync-locked 60 f
 |---|---|
 | Load (`test/quick.mjs`, file://) | assets 5.9 MB in **0.3–0.7 s** (1.3 s under load), city build + shader warm-up ≈ 1 s more; page visible with progress bar from the first frame |
 | Load over http (`--http`) | same bytes streamed with byte progress, 1.6 s incl. server, 0 console errors (favicon now `data:`) |
-| Gate `pruefe_openworld.mjs` | **GREEN — mean 86.1, 18.7 % near-black (limit 33), bottom half 119.6 / 9.8 % (limit 50), 0 console errors** (round 3: 65.0 / 23.1 %) |
+| Gate `check_openworld.mjs` | **GREEN — mean 86.1, 18.7 % near-black (limit 33), bottom half 119.6 / 9.8 % (limit 50), 0 console errors** (round 3: 65.0 / 23.1 %) |
 | `test/look.mjs` (same viewpoints as round 3) | spawn 65.3 / 22.5 % (round 3: 64.8 / 23.2), shops 85.8 / 18.6 %, gas 80.5 / 13.3 %, drive 44.7 / 42.8 % (round 3: 42.4 / 44.3), 0 console errors |
 | `test/play.mjs --gpu` | all states pass (walk, sprint, jump, enter / drive / brake / handbrake / exit, weapon wheel with bullet time, pistol, MG, rocket, under fire), **60 fps, 0 console errors, 0 warnings** |
 | `test/vehicles-shots.mjs` | sedan, muscle, van driven, cruiser spawned and driven with siren, close-ups of player / officer / pedestrian / three weapons / lamp / tree / both police doors → `shots/assets_*.png`, `shots/assets-closeups-runde4.png`; 0 console errors |
@@ -681,7 +681,7 @@ calls), `ui.js` + `template.html` (the station line under the speedo, "R radio" 
   billboard over a shop row from the street) and `shopscreen.png` (a window screen) were looked at.
 - `node test/quick.mjs` file + http: 60 fps, 0 errors, load 0.7 s / 1.2 s; the reference views unchanged within noise
   (spawn mean 86.3 / 19.1 % dark). `node test/look.mjs`: 0 errors, 60 fps, spawn 65.2 / 22.5 % (round 4: 65.3 / 22.5 %).
-  The duell gate (`pruefe_openworld.mjs`): GREEN, mean 65.2 / 22.7 % near-black (limit 33 %), 0 console errors.
+  The duell gate (`check_openworld.mjs`): GREEN, mean 65.2 / 22.7 % near-black (limit 33 %), 0 console errors.
   `node test/play.mjs --gpu` on the final build: 60 fps, 378 draws, 0 errors, 0 warnings (walk, car, wheel, three weapons, 3★).
 - Headless audio is real: with `--mute-audio` Chrome still renders the graph (the analysers read the buses), so the
   numbers above are the audio graph, not "no exception".
@@ -761,7 +761,7 @@ after the hemisphere fix (`lights 596 dyn 15`).
 
 Nothing is blown out and nothing is black; no district is scrambled (every wall's light sits where its lamp is — the rects and the
 packed uv1 agree). The brightness lands in the same range as round 5 (the bake replaces, it does not add). Gate
-`pruefe_openworld.mjs`: **GREEN**, mean 71.7 / 18.6 % near-black (limit 33 %), 0 console errors. `node test/quick.mjs --http`: load
+`check_openworld.mjs`: **GREEN**, mean 71.7 / 18.6 % near-black (limit 33 %), 0 console errors. `node test/quick.mjs --http`: load
 1.1 s, 60 fps, 0 errors — the fetch path serves the KTX2 files too. Runtime check (`node test/lmcheck.mjs`):
 `lgStatic` = 596 = `staticCount`, 17 district meshes over 15 kinds, uv1 + lmRect on all of them, 0 zero-width rects, 5 lightmapped
 building materials + 4 ground materials, no skirts, ground map 4096² `COMPRESSED_SRGB8_ALPHA8_ASTC_4x4` with 13 mips, AO linear ASTC,
@@ -795,7 +795,7 @@ and **the character's movements are too stiff** (`src/player.js`). Plus the rebu
 GPU were not used — everything ran on the Mac (headless Chrome via Metal for the tests, `OfflineAudioContext` for the audio).
 Before/after material: `shots/audio/shrill.json` + `levels_{before,after}.json`, `shots/anim/compare_*.png` + `*_telemetry.json`,
 `shots/characters-runde7/`. The "before" is the round-6 snapshot (`stand-20260902-1726/`, byte-identical sources) with the round-4
-character pack (kept in `../../gh-blocks-openworld/spiel/assets/`).
+character pack (kept in `../../gh-blocks-openworld/game/assets/`).
 
 ### 12.1 Audio — what was shrill, what changed, what the numbers say
 **Cause.** The engine chain was `oscillators → lowpass → waveshaper → out`: the clipper (tanh, drive up to 2.6) regenerated every
@@ -940,7 +940,7 @@ the step / protruding block at the shoulder; the pedestrian and the officer clos
 3 396 triangles at runtime.
 
 ### 12.4 Verified (final minified build `game.html` 1 061 KB, MacBook GPU via Metal, headless Chrome 1280×720)
-- Gate `pruefe_openworld.mjs`: **GREEN**, mean 71.7 / 18.6 % near-black — the same numbers as round 6 (the brightness gate is
+- Gate `check_openworld.mjs`: **GREEN**, mean 71.7 / 18.6 % near-black — the same numbers as round 6 (the brightness gate is
   unchanged; nothing in the light path was touched), 0 console errors.
 - `test/quick.mjs` file://: load 1.2 s, **60 fps**, 346 draws, 0 errors; `--http`: load 0.8 s, 60 fps, 0 errors. Spawn 89 / 17.6 %,
   identical to the round-6 shots.
@@ -1016,7 +1016,7 @@ Hand settle rates raised (Hand_R 16, Hand_L 14, forearms 12) — a hand carrying
   clearly on the shoulder in both states, MG shouldered with the left hand forward, pistol two-handed. **60 fps, 0 console errors.**
 - `node test/hold-tele.mjs` (new): the numbers quoted above. `node test/anim.mjs --tag=r8 --out=shots/anim-r8`: 60 fps, 0 errors (its
   arm-overshoot metric no longer applies — the pistol arm is IK-held).
-- Gate `pruefe_openworld.mjs`: **GREEN, 71.8 / 18.6 % near-black** (round 7: 71.7 / 18.6 %) — unchanged.
+- Gate `check_openworld.mjs`: **GREEN, 71.8 / 18.6 % near-black** (round 7: 71.7 / 18.6 %) — unchanged.
 - Not touched: `phase2-assets/`, `phase3-lightmaps/`, NPC posing, weapons/camera code.
 
 ## 14. ROUND 9 — the holds calibrated against the weapon geometry, reload animations (2026-09-02, ~21:05–22:00, `player.js` only, no GPU work)
@@ -1083,7 +1083,7 @@ Left forearm bend (`Forearm_L.x`, rad; straight = 0), reach shortfall `ikErr.L` 
 Left elbow relative to the left shoulder (root frame, m): below it in every cell (y −0.08 … −0.28) and never further out than 0.05 to the left —
 the upper arm stays on the body. Right forearm −1.3 … −2.8 (the rocket's right hand is 22 cm ahead of the shoulder, so that arm is folded).
 **60 fps, 0 console errors.**
-- Gate `pruefe_openworld.mjs`: **GREEN, 88.8 / 17.6 % near-black.** The §13 log quoted 71.7 / 18.6 %; the round-8 build (`stand-20260902-2103`)
+- Gate `check_openworld.mjs`: **GREEN, 88.8 / 17.6 % near-black.** The §13 log quoted 71.7 / 18.6 %; the round-8 build (`stand-20260902-2103`)
   re-run next to `assets/` right now reads **89.3 / 17.2 %** — the gate's reading moved with the environment, not with this change. Unchanged.
 - Offline tools kept: `test/holdcalc.mjs` (+ `test/holds9.mjs` candidate table), `test/holdsearch.mjs`, `test/geo.mjs` (vertex histogram per weapon).
 - Not touched: `phase2-assets/`, `phase3-lightmaps/`, weapons.js, NPC posing, camera.

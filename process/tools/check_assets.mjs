@@ -1,6 +1,6 @@
 // Gate fuer den Asset-Lauf: prueft, ob GLB-Dateien da und plausibel sind.
 // Kein Spiel zu laden — hier zaehlen Dateien, Groessen und Render-Blaetter.
-// Aufruf: node pruefe_assets.mjs <phase2-assets-ordner>
+// Aufruf: node check_assets.mjs <phase2-assets-ordner>
 import { readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 

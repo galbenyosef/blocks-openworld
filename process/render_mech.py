@@ -81,10 +81,10 @@ HERO = {'Torso': (0.22, 0.60, 0.0), 'Head': (-0.30, 0.35, 0.0), 'Pelvis': (0.18,
 VIEWS = [
     ('01_front',        (0.0, 3.0, 16.5),  (0.0, 3.0, 0.0), 45, 'rest', 'studio'),
     ('02_front34',      (7.4, 4.4, 13.6),  (0.0, 3.0, 0.0), 45, 'rest', 'studio'),
-    ('03_seite',        (16.2, 3.0, 0.5),  (0.0, 3.0, 0.0), 45, 'rest', 'studio'),
-    ('04_ruecken34',    (-9.6, 4.2, -12.6), (0.0, 3.05, 0.0), 45, 'rest', 'studio'),
-    ('05_detail_brust', (1.7, 4.7, 4.3),   (0.0, 4.15, 0.6), 60, 'rest', 'studio'),
-    ('06_detail_fuss',  (2.7, 1.05, 3.3),  (0.62, 0.42, 0.45), 55, 'rest', 'studio'),
+    ('03_side',        (16.2, 3.0, 0.5),  (0.0, 3.0, 0.0), 45, 'rest', 'studio'),
+    ('04_back34',    (-9.6, 4.2, -12.6), (0.0, 3.05, 0.0), 45, 'rest', 'studio'),
+    ('05_detail_chest', (1.7, 4.7, 4.3),   (0.0, 4.15, 0.6), 60, 'rest', 'studio'),
+    ('06_detail_foot',  (2.7, 1.05, 3.3),  (0.62, 0.42, 0.45), 55, 'rest', 'studio'),
     ('07_thumbnail',    (6.2, 4.9, 9.6),   (0.0, 3.0, 0.0), 35, 'hero', 'hero'),   # from above the shoulder line: the wings show their top faces
     ('08_silhouette',   (7.4, 4.4, 13.6),  (0.0, 3.0, 0.0), 45, 'rest', 'silhouette'),
     ('09_top',          (0.0, 16.0, 0.01), (0.0, 3.0, 0.0), 40, 'rest', 'studio'),     # diagnostics: plan view

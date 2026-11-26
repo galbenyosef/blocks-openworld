@@ -35,7 +35,7 @@ $(cat assets-gate.log)
 Fix these and continue against the same brief. Do not ask questions." \
       "${ARGS[@]}" > "$JSON" 2>> assets-lauf.log
   fi
-  python3 - "$JSON" "$runde" >> assets-kosten.md 2>/dev/null <<'PY'
+  python3 - "$JSON" "$runde" >> assets-cost.md 2>/dev/null <<'PY'
 import json, sys
 try: d = json.load(open(sys.argv[1]))
 except Exception as f:
@@ -44,7 +44,7 @@ mu = (d.get("modelUsage") or {}).get("claude-fable-5-1", {})
 print(f"| a{sys.argv[2]} | {d.get('total_cost_usd','–')} | {d.get('duration_ms','–')} | "
       f"out {mu.get('outputTokens','–')} / denk {mu.get('thinkingTokens','–')} | turns {d.get('num_turns','–')} |")
 PY
-  if node "$HIER/pruefe_assets.mjs" "$ORDNER" > assets-gate.log 2>&1; then
+  if node "$HIER/check_assets.mjs" "$ORDNER" > assets-gate.log 2>&1; then
     echo "=== ASSETS FERTIG in Runde $runde ($(( ($(date +%s)-START)/60 )) min) ==="
     cat assets-gate.log; exit 0
   fi

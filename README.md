@@ -4,7 +4,7 @@ A third-person open-world game that runs in the browser. Drive, get out, walk,
 shoot, get chased by police. Built by **Claude Fable 5.1** on 1–2 September 2026,
 from written briefs, on local hardware.
 
-**▶ Play: https://nipale-ai.github.io/blocks-openworld/spiel/**
+**▶ Play: https://nipale-ai.github.io/blocks-openworld/game/**
 
 ## What it has
 
@@ -29,7 +29,7 @@ from written briefs, on local hardware.
 
 Nobody wrote gameplay code by hand. Each round was a written brief and an
 automated gate; the model built, tested itself and iterated. Everything in
-`vorgehen/` is the real material — the briefs, the gates, the tools, the
+`process/` is the real material — the briefs, the gates, the tools, the
 measurements.
 
 | Round | Result | Wall clock | Cost |
@@ -86,7 +86,7 @@ guessed:
   almost straight and sticking out, because the grip offsets were estimated
   rather than derived from the loaded meshes. It looked wrong on all three, so
   all three read as identical. Diagnosed by reading bone rotations out of the
-  running game (`vorgehen/werkzeuge/diagnose.mjs`), then fixed by measuring the
+  running game (`process/tools/diagnose.mjs`), then fixed by measuring the
   grips at runtime. Left forearm went from −0.19 rad (straight) to −1.30.
 - **Weapons were carried, not held.** Each now has its own two-handed pose:
   the pistol supported, the machine gun shouldered with the left hand on the
@@ -105,13 +105,13 @@ guessed:
 ## Repository layout
 
 ```
-spiel/         the game — open index.html, or serve the folder
-vorgehen/
-  specs/       the briefs, one per round, unedited
-  werkzeuge/   gates and tools, including the brightness check
-  messungen/   cost and token measurements per round
-  bilder/      screenshots and asset render sheets
-  BAUPROTOKOLL-*.md   the model's own build notes
+game/             the game — open index.html, or serve the folder
+process/
+  specs/          the briefs, one per round, unedited
+  tools/          gates and tools, including the brightness check
+  measurements/   cost and token measurements per round
+  images/         screenshots and asset render sheets
+  BUILD-LOG-*.md  the model's own build notes
 ```
 
 ## The gate that mattered most
@@ -119,6 +119,6 @@ vorgehen/
 An earlier run shipped a game where 82 % of the frame was near-black while its
 own report said the screenshots looked fine. So the gate measures pixel
 brightness and fails if more than a third of the frame is black, or more than
-half of the lower frame — where the ground is. `vorgehen/werkzeuge/pruefe_openworld.mjs`.
+half of the lower frame — where the ground is. `process/tools/check_openworld.mjs`.
 
 A green check nobody looked at is not a verdict.
